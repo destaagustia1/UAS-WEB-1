@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Simpan Pinjam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0047ab 0%, #1e90ff 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 3px solid #fff;
+        }
+
+        .logo-container svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .header-text {
+            text-align: center;
+        }
+
+        .header-text h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header-text p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        nav {
+            background-color: #003d82;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: #0056b3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h2 {
+            color: #003d82;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e90ff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #1e90ff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-delete:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: #003d82;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .welcome-text {
+            text-align: center;
+            padding: 50px 20px;
+            color: #003d82;
+        }
+
+        .welcome-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-text p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .logo-container {
+                width: 60px;
+                height: 60px;
+            }
+
+            .logo-container svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .header-text h1 {
+                font-size: 22px;
+            }
+
+            .header-text p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+
+
+
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <figure>
+                    <img src="images/logo.png.jpeg" width="90">
+                </figure>
+                     
+            </div>
+            <div class="header-text">
+                <h1>Aplikasi Simpan Pinjam</h1>
+                <p>Sistem Informasi Keuangan Sederhana</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('beranda')" class="active">Beranda</a></li>
+            <li><a href="#" onclick="showPage('transaksi')">Transaksi</a></li>
+            <li><a href="#" onclick="showPage('profil')">Profil</a></li>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Halaman Beranda -->
+        <div id="beranda" class="page active">
+            <h2>Selamat Datang di Aplikasi Simpan Pinjam</h2>
+            <div class="welcome-text">
+                <h3>Kelola Keuangan Anda dengan Mudah</h3>
+                <p>Aplikasi ini membantu Anda mencatat dan mengelola transaksi simpan pinjam dengan praktis dan aman. Fitur lengkap untuk kebutuhan manajemen keuangan Anda.</p>
+            </div>
+        </div>
+
+        <!-- Halaman Transaksi -->
+        <div id="transaksi" class="page">
+            <h2>Daftar Transaksi</h2>
+            <div class="success" id="successMsg"></div>
+            
+            <h3 style="margin-top: 30px; color: #003d82;">Tambah Transaksi Baru</h3>
+            <form id="transaksiForm">
+                <div class="form-group">
+                    <label for="nama">Nama Transaksi:</label>
+                    <input type="text" id="nama" required>
+                    <span class="error" id="namaError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="kategori">Kategori:</label>
+                    <select id="kategori" required>
+                        <option value="">Pilih Kategori</option>
+                        <option value="Simpanan">Simpanan</option>
+                        <option value="Pinjaman">Pinjaman</option>
+                        <option value="Pembayaran">Pembayaran</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jumlah">Jumlah (Rp):</label>
+                    <input type="number" id="jumlah" required min="0">
+                    <span class="error" id="jumlahError"></span>
+                </div>
+                <button type="submit" class="btn">Simpan Transaksi</button>
+            </form>
+
+            <h3 style="margin-top: 40px; color: #003d82;">Riwayat Transaksi</h3>
+            <table id="transaksiTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Transaksi</th>
+                        <th>Kategori</th>
+                        <th>Jumlah (Rp)</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="transaksiBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Halaman Profil -->
+        <div id="profil" class="page">
+            <h2>Profil Pengguna</h2>
+            <div style="background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%); color: white; padding: 30px; border-radius: 10px; margin-top: 20px;">
+                <h3>Informasi Aplikasi</h3>
+                <p style="margin: 15px 0;"><strong>Nama Aplikasi:</strong> Sistem Simpan Pinjam</p>
+                <p style="margin: 15px 0;"><strong>Versi:</strong> 1.0.0</p>
+                <p style="margin: 15px 0;"><strong>Deskripsi:</strong> Aplikasi untuk mengelola transaksi simpan pinjam dengan fitur pencatatan dan pelaporan yang lengkap.</p>
+                <p style="margin: 15px 0;"><strong>Dibuat oleh:</strong> Keishya Desta Agustia </p>
+            </div>
+        </div>
+
+        <!-- Halaman Login -->
+        <div id="login" class="page">
+            <h2>Form Login</h2>
+            <form id="loginForm" style="max-width: 400px; margin: 30px auto;">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Aplikasi Simpan Pinjam - Universitas Pamulang</p>
+        <p>Fakultas Ilmu Komputer - Program Studi Sistem Informasi</p>
+    </footer>
+
+
+    
+
+
+    <script>
+        // Data transaksi (disimpan di memori)
+        let transaksiData = [];
+
+        // Fungsi untuk menampilkan halaman
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Fungsi validasi form transaksi dengan JavaScript
+        function validateTransaksiForm() {
+            const nama = document.getElementById('nama').value.trim();
+            const jumlah = document.getElementById('jumlah').value;
+            let isValid = true;
+
+            // Reset error messages
+            document.getElementById('namaError').textContent = '';
+            document.getElementById('jumlahError').textContent = '';
+
+            if (nama.length < 3) {
+                document.getElementById('namaError').textContent = 'Nama transaksi minimal 3 karakter';
+                isValid = false;
+            }
+
+            if (jumlah <= 0) {
+                document.getElementById('jumlahError').textContent = 'Jumlah harus lebih dari 0';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Event listener untuk form transaksi
+        document.getElementById('transaksiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateTransaksiForm()) {
+                return;
+            }
+
+            const nama = document.getElementById('nama').value.trim();
+            const kategori = document.getElementById('kategori').value;
+            const jumlah = document.getElementById('jumlah').value;
+            
+            const transaksi = {
+                id: Date.now(),
+                nama: nama,
+                kategori: kategori,
+                jumlah: parseFloat(jumlah),
+                tanggal: new Date().toLocaleDateString('id-ID')
+            };
+
+            transaksiData.push(transaksi);
+            displayTransaksi();
+            
+            // Show success message
+            const successMsg = document.getElementById('successMsg');
+            successMsg.textContent = 'Transaksi berhasil ditambahkan!';
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+
+            // Reset form
+            this.reset();
+        });
+
+        // Fungsi untuk menampilkan transaksi
+        function displayTransaksi() {
+            const tbody = document.getElementById('transaksiBody');
+            tbody.innerHTML = '';
+
+            if (transaksiData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px; color: #7f8c8d;">Belum ada transaksi</td></tr>';
+                return;
+            }
+
+            transaksiData.forEach((transaksi, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${transaksi.nama}</td>
+                    <td>${transaksi.kategori}</td>
+                    <td>Rp ${transaksi.jumlah.toLocaleString('id-ID')}</td>
+                    <td>${transaksi.tanggal}</td>
+                    <td><button class="btn-delete" onclick="deleteTransaksi(${transaksi.id})">Hapus</button></td>
+                `;
+            });
+        }
+
+        // Fungsi untuk menghapus transaksi
+        function deleteTransaksi(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus transaksi ini?')) {
+                transaksiData = transaksiData.filter(t => t.id !== id);
+                displayTransaksi();
+            }
+        }
+
+        // Event listener untuk form login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            alert('Login berhasil! Selamat datang, ' + username);
+            this.reset();
+        });
+
+        // Implementasi responsivitas dengan media query
+        window.addEventListener('resize', function() {
+            if (window.innerWidth < 768) {
+                document.querySelectorAll('table').forEach(table => {
+                    table.style.fontSize = '12px';
+                });
+            } else {
+                document.querySelectorAll('table').forEach(table => {
+                    table.style.fontSize = '14px';
+                });
+            }
+        });
+
+        // Inisialisasi tampilan
+        displayTransaksi();
+    </script>
+</body>
+</html>
